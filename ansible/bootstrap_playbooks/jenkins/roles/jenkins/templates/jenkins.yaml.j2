@@ -61,4 +61,6 @@ unclassified:
 appearance:
   themeManager:
     disableUserThemes: {{ jenkins_disable_user_themes | bool | lower }}
-    theme: "{{ jenkins_theme }}"
+    theme:
+      light: "noOp"
+      dark: "{{ jenkins_theme }}"
