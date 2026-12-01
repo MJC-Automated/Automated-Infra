@@ -227,7 +227,7 @@ content is current.
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.10.0 |
 | <a name="requirement_local"></a> [local](#requirement\_local) | 2.9.1 |
 | <a name="requirement_proxmox"></a> [proxmox](#requirement\_proxmox) | 3.0.2-rc10 |
-| <a name="requirement_vault"></a> [vault](#requirement\_vault) | 5.11.0 |
+| <a name="requirement_vault"></a> [vault](#requirement\_vault) | 5.14.0 |
 
 ## Providers
 
