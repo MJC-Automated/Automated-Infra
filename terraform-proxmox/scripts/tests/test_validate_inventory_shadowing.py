@@ -23,9 +23,9 @@ class InventoryShadowingValidatorTests(unittest.TestCase):
             inv_file = inv_dir / "inventory.ini"
             inv_file.write_text(
                 "[database19c]\n"
-                "host-db-1 ansible_host=198.51.100.50\n"
+                "host-db-1 ansible_host=198.51.100.34\n"
                 "[database21c]\n"
-                "host-db-2 ansible_host=198.51.100.51\n"
+                "host-db-2 ansible_host=198.51.100.35\n"
             )
             gv_dir = inv_dir / "group_vars"
             gv_dir.mkdir()
@@ -43,7 +43,7 @@ class InventoryShadowingValidatorTests(unittest.TestCase):
             inv_file = inv_dir / "inventory.ini"
             inv_file.write_text(
                 "[database19c]\n"
-                "host-db-1 ansible_host=198.51.100.50\n"
+                "host-db-1 ansible_host=198.51.100.34\n"
             )
             gv_dir = inv_dir / "group_vars"
             gv_dir.mkdir()
@@ -65,8 +65,8 @@ class InventoryShadowingValidatorTests(unittest.TestCase):
             inv1.mkdir()
             inv2.mkdir()
 
-            (inv1 / "inventory.ini").write_text("host1 ansible_host=198.51.100.49\n")
-            (inv2 / "inventory.ini").write_text("host2 ansible_host=198.51.100.58\n")
+            (inv1 / "inventory.ini").write_text("host1 ansible_host=198.51.100.36\n")
+            (inv2 / "inventory.ini").write_text("host2 ansible_host=198.51.100.37\n")
 
             gv1 = inv1 / "group_vars"
             gv2 = inv2 / "group_vars"
@@ -89,8 +89,8 @@ class InventoryShadowingValidatorTests(unittest.TestCase):
             inv1.mkdir()
             inv2.mkdir()
 
-            (inv1 / "inventory.ini").write_text("host1 ansible_host=198.51.100.49\n")
-            (inv2 / "inventory.ini").write_text("host2 ansible_host=198.51.100.58\n")
+            (inv1 / "inventory.ini").write_text("host1 ansible_host=198.51.100.36\n")
+            (inv2 / "inventory.ini").write_text("host2 ansible_host=198.51.100.37\n")
 
             gv1 = inv1 / "group_vars"
             gv2 = inv2 / "group_vars"

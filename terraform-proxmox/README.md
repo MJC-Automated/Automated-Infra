@@ -227,7 +227,7 @@ content is current.
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.10.0 |
 | <a name="requirement_local"></a> [local](#requirement\_local) | 2.9.1 |
 | <a name="requirement_proxmox"></a> [proxmox](#requirement\_proxmox) | 3.0.2-rc10 |
-| <a name="requirement_vault"></a> [vault](#requirement\_vault) | 5.11.0 |
+| <a name="requirement_vault"></a> [vault](#requirement\_vault) | 5.14.0 |
 
 ## Providers
 
@@ -524,12 +524,12 @@ chmod 600 .env
 
 Documented concrete defaults in this repo:
 
-- `TF_VAR_vault_address=https://198.51.100.10:8200`
-- `VAULT_ADDR=https://198.51.100.10:8200`
+- `TF_VAR_vault_address=https://198.51.100.12:8200`
+- `VAULT_ADDR=https://198.51.100.12:8200`
 - `PROXMOX_USER=root`
-- `PROXMOX_HOST_DEV=198.51.100.12`
-- `PROXMOX_HOST_PROD=198.51.100.11`
-- `PROXMOX_HOST_TESTING=198.51.100.13`
+- `PROXMOX_HOST_DEV=198.51.100.14`
+- `PROXMOX_HOST_PROD=198.51.100.13`
+- `PROXMOX_HOST_TESTING=198.51.100.15`
 
 Required values intentionally not documented as concrete literals:
 
@@ -596,9 +596,9 @@ Use this checklist when `.env` was removed (for example after `make clean-all`).
 
 ```bash
 # Use the same reachable endpoint for both variables.
-# This repo documents a LAN default of 198.51.100.10 for dev examples.
-VAULT_ADDR=https://198.51.100.10:8200
-TF_VAR_vault_address=https://198.51.100.10:8200
+# This repo documents a LAN default of 198.51.100.12 for dev examples.
+VAULT_ADDR=https://198.51.100.12:8200
+TF_VAR_vault_address=https://198.51.100.12:8200
 ```
 
 1. `VAULT_TOKEN` / `TF_VAR_vault_token` (token mode, admin/governance workflows)
@@ -773,10 +773,10 @@ make vault-mode-verify ENVIRONMENT=dev
 Optional overrides:
 
 ```bash
-make vault-mode-lan ENVIRONMENT=dev VAULT_LAN_IP=198.51.100.10 VAULT_LAN_HOST=198.51.100.10
+make vault-mode-lan ENVIRONMENT=dev VAULT_LAN_IP=198.51.100.12 VAULT_LAN_HOST=198.51.100.12
 
 # Regenerate Vault cert only (adds SANs for 127.0.0.1 + LAN host/IP)
-make vault-tls-regenerate VAULT_LAN_IP=198.51.100.10 VAULT_LAN_HOST=198.51.100.10
+make vault-tls-regenerate VAULT_LAN_IP=198.51.100.12 VAULT_LAN_HOST=198.51.100.12
 ```
 
 If your host has multiple NICs and LAN switch verification fails with `no route to host` or `connection refused`, pin the exact source IP:
@@ -881,8 +881,8 @@ bash -n .env
 Minimum required keys for this repo:
 
 ```bash
-TF_VAR_vault_address=https://198.51.100.10:8200
-VAULT_ADDR=https://198.51.100.10:8200
+TF_VAR_vault_address=https://198.51.100.12:8200
+VAULT_ADDR=https://198.51.100.12:8200
 VAULT_SKIP_VERIFY=true
 ```
 
@@ -1355,15 +1355,15 @@ Override defaults in `.env` if needed:
 
 ```bash
 PROXMOX_USER=root
-PROXMOX_HOST_DEV=198.51.100.12
-PROXMOX_HOST_PROD=198.51.100.11
-PROXMOX_HOST_TESTING=198.51.100.13
+PROXMOX_HOST_DEV=198.51.100.14
+PROXMOX_HOST_PROD=198.51.100.13
+PROXMOX_HOST_TESTING=198.51.100.15
 # Additional environments:
-# PROXMOX_HOST_QA=198.51.100.14
+# PROXMOX_HOST_QA=198.51.100.11
 # PROXMOX_NODE_QA=proxmox
-# ANSIBLE_HOST_QA=198.51.100.15
+# ANSIBLE_HOST_QA=198.51.100.16
 # NETWORK_CIDR_QA=192.0.2.0/24
-# NETWORK_GW_QA=198.51.100.16
+# NETWORK_GW_QA=198.51.100.17
 # STORAGE_POOL_QA=local-lvm
 # DATA_STORAGE_QA=local-lvm
 AUTO_DISCOVER=true
@@ -1448,13 +1448,13 @@ From `terraform-proxmox/`:
 
 ```bash
 # Optional: inspect discovered values first
-make env-discover ENVIRONMENT=qa PROXMOX_HOST=198.51.100.14
+make env-discover ENVIRONMENT=qa PROXMOX_HOST=198.51.100.11
 
 # Scaffold using discovery (default AUTO_DISCOVER=true)
 make env-template \
   ENVIRONMENT=qa \
   TEMPLATE_ENV=dev \
-  PROXMOX_HOST=198.51.100.14 \
+  PROXMOX_HOST=198.51.100.11 \
   AUTO_DISCOVER=true
 ```
 
@@ -1548,10 +1548,10 @@ clone_vm_id = 999999990
 clone_vm_id = 999999992
 ```
 
-Concrete example (dev-like stack on `198.51.100.13` with IPs `198.51.100.21-130`):
+Concrete example (dev-like stack on `198.51.100.15` with IPs `198.51.100.21-130`):
 
 ```bash
-make env-template ENVIRONMENT=testing TEMPLATE_ENV=dev PROXMOX_HOST=198.51.100.13 ENV_TEMPLATE_FORCE=true
+make env-template ENVIRONMENT=testing TEMPLATE_ENV=dev PROXMOX_HOST=198.51.100.15 ENV_TEMPLATE_FORCE=true
 
 # Edit environments/testing.tfvars:
 # - ipconfig0 values to 198.51.100.21-129
@@ -1595,9 +1595,9 @@ make apply ENVIRONMENT=example
 If discovery picked values you want to override, pass them explicitly:
 
 ```bash
-make env-template ENVIRONMENT=qa PROXMOX_HOST=198.51.100.14 \
+make env-template ENVIRONMENT=qa PROXMOX_HOST=198.51.100.11 \
   PROXMOX_NODE=proxmox STORAGE_POOL=local-zfs DATA_STORAGE=local-lvm \
-  NETWORK_CIDR=192.0.2.0/24 NETWORK_GW=198.51.100.16 ENV_TEMPLATE_FORCE=true
+  NETWORK_CIDR=192.0.2.0/24 NETWORK_GW=198.51.100.17 ENV_TEMPLATE_FORCE=true
 ```
 
 ### 12.3 Bootstrap End-to-End Until Plan

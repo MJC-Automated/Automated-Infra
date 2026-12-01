@@ -27,7 +27,7 @@ class TelemetryDiscoveryTests(unittest.TestCase):
             for env in ["dev", "k8s", "example", "optiplex"]:
                 env_p = inv_dir / env
                 env_p.mkdir()
-                (env_p / "inventory.ini").write_text(f"[{env}_hosts]\n{env}-host-1 ansible_host=198.51.100.49\n")
+                (env_p / "inventory.ini").write_text(f"[{env}_hosts]\n{env}-host-1 ansible_host=198.51.100.36\n")
 
             # Create a regular non-directory file and a dir without inventory.ini
             (inv_dir / "aliases.ini").write_text("[all]\n")
@@ -66,8 +66,8 @@ class TelemetryDiscoveryTests(unittest.TestCase):
             f.write("""# Top level comment
 ; Semicolon comment
 [group_a]
-host-a-1 ansible_host=198.51.100.50
-host-a-2 ansible_host=198.51.100.51 node_role=worker
+host-a-1 ansible_host=198.51.100.34
+host-a-2 ansible_host=198.51.100.35 node_role=worker
 
 [group_b:children]
 group_a
@@ -87,9 +87,9 @@ ansible_user=ansible
     def test_get_expected_hosts_filters_monitoring_expected_up_false(self):
         with tempfile.NamedTemporaryFile(mode="w", suffix=".ini", delete=False) as f:
             f.write("""[all_nodes]
-host-active ansible_host=198.51.100.50 monitoring_expected_up=true
-host-resting ansible_host=198.51.100.51 monitoring_expected_up=false
-host-default ansible_host=198.51.100.52
+host-active ansible_host=198.51.100.34 monitoring_expected_up=true
+host-resting ansible_host=198.51.100.35 monitoring_expected_up=false
+host-default ansible_host=198.51.100.38
 """)
             f.flush()
             temp_path = Path(f.name)
@@ -108,8 +108,8 @@ host-default ansible_host=198.51.100.52
     def test_get_expected_hosts_handles_unadorned_and_adorned_cross_references(self):
         with tempfile.NamedTemporaryFile(mode="w", suffix=".ini", delete=False) as f:
             f.write("""[all_nodes]
-node-stopped ansible_host=198.51.100.53 monitoring_expected_up=false
-node-running ansible_host=198.51.100.54 monitoring_expected_up=true
+node-stopped ansible_host=198.51.100.39 monitoring_expected_up=false
+node-running ansible_host=198.51.100.40 monitoring_expected_up=true
 
 [monitoring_clients]
 node-stopped
@@ -127,8 +127,8 @@ node-running
     def test_get_expected_hosts_filters_monitoring_enabled_false(self):
         with tempfile.NamedTemporaryFile(mode="w", suffix=".ini", delete=False) as f:
             f.write("""[all_nodes]
-node-monitored ansible_host=198.51.100.55 monitoring_enabled=true
-node-unmonitored ansible_host=198.51.100.56 monitoring_enabled=false
+node-monitored ansible_host=198.51.100.41 monitoring_enabled=true
+node-unmonitored ansible_host=198.51.100.42 monitoring_enabled=false
 """)
             f.flush()
             temp_path = Path(f.name)
@@ -142,7 +142,7 @@ node-unmonitored ansible_host=198.51.100.56 monitoring_enabled=false
     def test_get_expected_hosts_excludes_disabled_host_when_expected_up_is_true(self):
         with tempfile.NamedTemporaryFile(mode="w", suffix=".ini", delete=False) as f:
             f.write("""[all_nodes]
-node-disabled ansible_host=198.51.100.57 monitoring_enabled=false monitoring_expected_up=true
+node-disabled ansible_host=198.51.100.43 monitoring_enabled=false monitoring_expected_up=true
 """)
             f.flush()
             temp_path = Path(f.name)

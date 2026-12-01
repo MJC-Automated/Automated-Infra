@@ -81,7 +81,7 @@ if [ -z "${PROXMOX_HOST:-}" ]; then
   if [ "${ENVIRONMENT}" == "example" ]; then
     PROXMOX_HOST="198.51.100.23"
   elif [ "${ENVIRONMENT}" == "optiplex" ]; then
-    PROXMOX_HOST="198.51.100.47"
+    PROXMOX_HOST="198.51.100.27"
   else
     PROXMOX_HOST="198.51.100.23"
   fi

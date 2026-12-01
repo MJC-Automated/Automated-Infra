@@ -124,7 +124,7 @@ BASE_VM_BRIDGE ?= vmbr0
 BASE_VM_VLAN ?= $(NETWORK_VLAN)
 BASE_VM_IPCIDR ?= dhcp
 BASE_VM_GATEWAY ?=
-BASE_VM_DNS ?= 198.51.100.17
+BASE_VM_DNS ?= 198.51.100.10
 BASE_VM_OS_STORAGE ?= local-lvm
 BASE_VM_DATA_STORAGE ?= local-lvm
 BASE_VM_EFI_STORAGE ?= local-lvm
@@ -214,7 +214,16 @@ VAULT_REINIT_OPTS ?= --store-root-token --env-token-update
 ENV_FILE := .env
 ifneq ($(wildcard $(ENV_FILE)),)
 	include $(ENV_FILE)
-	export
+	# Export .env values explicitly. A bare `export` also exports recursive Make
+	# variables, which can execute Vault/host lookup commands for unrelated targets.
+	export VAULT_ADDR TF_VAR_vault_address AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_REGION \
+		VAULT_TOKEN TF_VAR_vault_token VAULT_ROLE_ID VAULT_SECRET_ID \
+		TF_VAR_vault_role_id TF_VAR_vault_secret_id \
+		PROXMOX_HOST_STAGING PROXMOX_NODE_STAGING ANSIBLE_HOST_STAGING \
+		NETWORK_CIDR_STAGING NETWORK_GW_STAGING STORAGE_POOL_STAGING DATA_STORAGE_STAGING \
+		PROXMOX_HOST_OPTIPLEX PROXMOX_NODE_OPTIPLEX ANSIBLE_HOST_OPTIPLEX \
+		NETWORK_CIDR_OPTIPLEX NETWORK_GW_OPTIPLEX STORAGE_POOL_OPTIPLEX DATA_STORAGE_OPTIPLEX \
+		VAULT_SKIP_VERIFY
 endif
 
 # Create directory structure
@@ -350,9 +359,9 @@ help:
 	    @echo "${YELLOW}Examples:${NC}"
 	    @echo "  make deploy ENVIRONMENT=dev"
 	    @echo "  make plan ENVIRONMENT=prod"
-	    @echo "  make env-discover ENVIRONMENT=qa PROXMOX_HOST=198.51.100.14"
-	    @echo "  make env-template ENVIRONMENT=qa TEMPLATE_ENV=dev PROXMOX_HOST=198.51.100.14 AUTO_DISCOVER=true"
-	    @echo "  make env-bootstrap ENVIRONMENT=qa PROXMOX_HOST=198.51.100.14 PROXMOX_NODE=proxmox"
+	    @echo "  make env-discover ENVIRONMENT=qa PROXMOX_HOST=198.51.100.11"
+	    @echo "  make env-template ENVIRONMENT=qa TEMPLATE_ENV=dev PROXMOX_HOST=198.51.100.11 AUTO_DISCOVER=true"
+	    @echo "  make env-bootstrap ENVIRONMENT=qa PROXMOX_HOST=198.51.100.11 PROXMOX_NODE=proxmox"
 	    @echo "  make workspace-create ENVIRONMENT=testing"
 	    @echo "  make backup ENVIRONMENT=prod"
 	    @echo "  make tree"

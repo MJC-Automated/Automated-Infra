@@ -17,7 +17,7 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 KUBECONFIG_PATH="${KUBECONFIG:-${REPO_ROOT}/inventories/k8s/artifacts/admin.conf}"
 OUTPUT_JSON="${OUTPUT_JSON:-}"
 RUN_SMOKE_TEST="${RUN_SMOKE_TEST:-false}"
-CONTROL_PLANE_HOST="${CONTROL_PLANE_HOST:-198.51.100.45}"
+CONTROL_PLANE_HOST="${CONTROL_PLANE_HOST:-198.51.100.29}"
 SSH_USER="${SSH_USER:-ansible}"
 
 # Resolve kubectl command: local if kubeconfig exists, or via SSH to control plane
@@ -126,7 +126,7 @@ fi
 # 6. etcd Health
 echo -n "Checking etcd cluster... "
 ETCD_STATUS="UNKNOWN"
-ETCD_HOST="${ETCD_HOST:-198.51.100.46}"
+ETCD_HOST="${ETCD_HOST:-198.51.100.30}"
 ETCD_SSH_USER="${ETCD_SSH_USER:-ansible}"
 
 # Check if etcd pods exist and are running
