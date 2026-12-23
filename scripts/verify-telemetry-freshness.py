@@ -291,13 +291,13 @@ def main() -> int:
     )
     parser.add_argument(
         "--prometheus-url",
-        default="http://198.51.100.18:9090",
-        help="Prometheus API base URL (default: http://198.51.100.18:9090)",
+        default="http://198.51.100.10:9090",
+        help="Prometheus API base URL (default: http://198.51.100.10:9090)",
     )
     parser.add_argument(
         "--loki-url",
-        default="http://198.51.100.18:3100",
-        help="Loki API base URL (default: http://198.51.100.18:3100)",
+        default="http://198.51.100.10:3100",
+        help="Loki API base URL (default: http://198.51.100.10:3100)",
     )
     parser.add_argument(
         "--lookback-seconds",

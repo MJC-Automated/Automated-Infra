@@ -386,8 +386,8 @@ environment served by the shared monitoring stack:
 ```bash
 make -C terraform-proxmox telemetry-verify \
   TELEMETRY_INVENTORIES="inventories/example inventories/optiplex" \
-  TELEMETRY_PROMETHEUS_URL=http://198.51.100.18:9090 \
-  TELEMETRY_LOKI_URL=http://198.51.100.18:3100 \
+  TELEMETRY_PROMETHEUS_URL=http://198.51.100.10:9090 \
+  TELEMETRY_LOKI_URL=http://198.51.100.10:3100 \
   TELEMETRY_LOOKBACK_SECONDS=600 \
   TELEMETRY_JSON=true
 ```
@@ -462,7 +462,7 @@ The snapshot must be non-empty, readable by Alloy, and contain no credentials.
 Central Prometheus examples:
 
 ```bash
-OBSERVABILITY_IP=198.51.100.18
+OBSERVABILITY_IP=198.51.100.10
 
 curl -fsS --get \
   --data-urlencode 'query=up{job="alloy"}' \

@@ -41,7 +41,7 @@ class ParserTests(unittest.TestCase):
     def test_malformed_network_entries_fail_closed(self):
         for entry in ('ip_address=192.0.2.0/24', 'ip=dhcp,ip=192.0.2.0/24',
                       'ip=198.51.100.31', 'ip=192.0.2.0/24,', 'ip=auto',
-                      'ip6=manual', 'gw=dhcp', 'gw=198.51.100.20', 'gw6=2001:db8::1',
+                      'ip6=manual', 'gw=dhcp', 'gw=198.51.100.19', 'gw6=2001:db8::1',
                       'ip=192.0.2.0/24,gw=198.51.100.0/24'):
             with self.subTest(entry=entry), self.assertRaises(ValueError):
                 parse(config(ip=entry))
@@ -414,7 +414,7 @@ printf '{"workspace":"%s","command":"vault-bootstrap"}\n' "${TF_WORKSPACE:-}"
                 'make', '--no-print-directory', '-C', str(ROOT), 'plan',
                 '-o', 'validate', '-o', 'check-ip-conflicts', '-o', 'create-dirs',
                 'ENVIRONMENT=dev', 'CURRENT_WORKSPACE=wrong-workspace',
-                'PROXMOX_HOST=198.51.100.20',
+                'PROXMOX_HOST=198.51.100.19',
                 f'DIRS={fixture}/dirs', f'INVENTORY_DIR={fixture}/inventory',
                 f'LEGACY_INVENTORY_DIR={fixture}/legacy',
                 f'ENV_FILE={env_file}', f'LOG_DIR={fixture}', f'PLAN_DIR={fixture}',
